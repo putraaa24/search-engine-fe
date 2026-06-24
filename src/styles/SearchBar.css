@@ -1,0 +1,150 @@
+.searchbar {
+  --ink: #1a1a18;
+  --paper: #fafaf8;
+  --line: #e5e2d9;
+  --amber: #d97b0a;
+  --amber-soft: rgba(217, 123, 10, 0.16);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.searchbar__field {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.searchbar__field.is-focused {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 6px 20px -8px rgba(217, 123, 10, 0.35);
+}
+
+.searchbar__icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: #8a8678;
+  transition: color 160ms ease;
+}
+
+.searchbar__field.is-focused .searchbar__icon {
+  color: var(--amber);
+}
+
+.searchbar__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--ink);
+}
+
+.searchbar__input::placeholder {
+  color: #a3a092;
+}
+
+.searchbar__clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #efece3;
+  color: #6b6858;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.searchbar__clear:hover {
+  background: #e5e2d9;
+  color: var(--ink);
+}
+
+.searchbar__clear svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* Elemen ciri khas: garis sorot yang menyala dan melebar dari tengah saat fokus */
+.searchbar__beam {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  transform: translateX(-50%);
+  border-radius: 2px;
+  transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.searchbar__field.is-focused .searchbar__beam {
+  width: 92%;
+}
+
+.searchbar__submit {
+  flex-shrink: 0;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    transform 120ms ease;
+}
+
+.searchbar__submit:hover {
+  background: var(--amber);
+}
+
+.searchbar__submit:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .searchbar {
+    gap: 8px;
+  }
+
+  .searchbar__submit {
+    padding: 14px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchbar__beam,
+  .searchbar__submit {
+    transition: none;
+  }
+}
